@@ -1,8 +1,11 @@
-# heartbeat's manifest for a local build (cargo build --release --target wasm32-unknown-unknown);
-# the release's manifest names the release's wasm URL as its package instead.
+# heartbeat's manifest for a release: the supervisor fetches this file at a tag
+# (https://raw.githubusercontent.com/colinrozzi/heartbeat/vX.Y.Z/manifest.toml), and Theater
+# fetches the package from that tag's release. The release workflow checks that the version
+# here, the tag and Cargo.toml's version agree. manifest.local.toml runs a local build.
 name = "heartbeat"
 version = "0.1.0"
-package = "target/wasm32-unknown-unknown/release/heartbeat.wasm"
+package = "https://github.com/colinrozzi/heartbeat/releases/download/v0.1.0/heartbeat.wasm"
+static_package = true
 
 [[handler]]
 type = "self"
