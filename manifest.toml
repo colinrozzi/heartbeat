@@ -1,7 +1,6 @@
 # heartbeat's manifest for a release: the supervisor fetches this file at a tag
 # (https://raw.githubusercontent.com/colinrozzi/heartbeat/vX.Y.Z/manifest.toml), and Theater
-# fetches the package from that tag's release. The release workflow checks that the version
-# here, the tag and Cargo.toml's version agree. manifest.local.toml runs a local build.
+# fetches the package from that tag's release. manifest.local.toml runs a local build.
 name = "heartbeat"
 version = "0.1.0"
 package = "https://github.com/colinrozzi/heartbeat/releases/download/v0.1.0/heartbeat.wasm"
