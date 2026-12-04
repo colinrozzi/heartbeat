@@ -1,7 +1,7 @@
 # heartbeat's manifest for a local build (cargo build --release --target wasm32-unknown-unknown);
 # the release's manifest names the release's wasm URL as its package instead.
 name = "heartbeat"
-version = "0.1.0"
+version = "0.2.0"
 package = "target/wasm32-unknown-unknown/release/heartbeat.wasm"
 
 [[handler]]

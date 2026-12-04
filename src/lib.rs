@@ -18,11 +18,13 @@ use packr_guest::{export, import, pack_types, Value, ValueType};
 packr_guest::setup_guest!();
 
 /// Between beats, in milliseconds.
-const EVERY_MS: u64 = 30_000;
+const EVERY_MS: u64 = 15_000;
 /// Shown in every beat, so the field says which release is running.
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 static BEATS: AtomicU64 = AtomicU64::new(0);
+/// When init ran (timer.now), for each beat's uptime.
+static STARTED: AtomicU64 = AtomicU64::new(0);
 
 pack_types! {
     imports {
@@ -62,6 +64,7 @@ fn result(r: Result<(), String>) -> Value {
 
 #[export(name = "theater:simple/actor.init")]
 fn init(_config: Value) -> Value {
+    STARTED.store(now(), Ordering::Relaxed);
     log(format!("heartbeat {VERSION}: starting, a beat every {} s", EVERY_MS / 1000));
     result(set_interval(String::from("beat"), EVERY_MS).map(|_| ()))
 }
@@ -69,6 +72,7 @@ fn init(_config: Value) -> Value {
 #[export(name = "theater:simple/timer.handle-tick")]
 fn handle_tick(_timer: String) -> Value {
     let n = BEATS.fetch_add(1, Ordering::Relaxed) + 1;
-    log(format!("heartbeat {VERSION}: beat {n} at {}", now()));
+    let up = now().saturating_sub(STARTED.load(Ordering::Relaxed)) / 1000;
+    log(format!("heartbeat {VERSION}: beat {n}, up {up} s"));
     result(Ok(()))
 }
